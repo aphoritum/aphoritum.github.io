@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Артём Зимаков — администратор баз данных / Python-разработчик</title>
+<meta name="description" content="Артём Зимаков — администратор баз данных и Python-разработчик. Новотроицк. Генератор документации на AST.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07090d;
+    --bg-2:#0b0f16;
+    --line:#161c26;
+    --line-2:#232b39;
+    --fg:#e9eef7;
+    --muted:#8592a6;
+    --accent:#4d9fff;
+    --accent-dim:rgba(77,159,255,.12);
+    --sans:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,"Cascadia Code",Consolas,monospace;
+    --ease:cubic-bezier(.16,1,.3,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg);color:var(--fg);font-family:var(--sans);
+    line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--accent);color:#04070d}
+
+  /* ---------- фон ---------- */
+  .grain{
+    position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .glow{
+    position:fixed;z-index:0;pointer-events:none;border-radius:50%;filter:blur(90px);
+    width:60vw;height:60vw;max-width:760px;max-height:760px;
+    background:radial-gradient(circle,rgba(77,159,255,.16),transparent 65%);
+    top:-22vw;right:-16vw;
+  }
+  .grid-bg{
+    position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:96px 96px;
+    mask-image:radial-gradient(circle at 50% 20%,#000 10%,transparent 78%);
+    -webkit-mask-image:radial-gradient(circle at 50% 20%,#000 10%,transparent 78%);
+  }
+
+  .wrap{width:min(1180px,calc(100% - 48px));margin-inline:auto;position:relative;z-index:2}
+
+  /* ---------- навигация ---------- */
+  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,9,13,.74);border-bottom:1px solid transparent;transition:border-color .3s}
+  header.scrolled{border-bottom-color:var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;font-size:17px;text-decoration:none;color:var(--fg)}
+  .logo .badge{
+    width:30px;height:30px;display:grid;place-items:center;border-radius:8px;
+    background:var(--accent);color:#04070d;font-family:var(--mono);font-size:13px;font-weight:700;
+  }
+  .nav-links{display:flex;gap:6px;align-items:center}
+  .nav-links a{
+    color:var(--muted);text-decoration:none;font-size:14px;padding:8px 13px;border-radius:8px;
+    transition:color .2s,background .2s;
+  }
+  .nav-links a:hover{color:var(--fg);background:var(--bg-2)}
+  .status{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(77,159,255,.6);animation:pulse 2.4s infinite}
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(77,159,255,.55)}
+    70%{box-shadow:0 0 0 9px rgba(77,159,255,0)}
+    100%{box-shadow:0 0 0 0 rgba(77,159,255,0)}
+  }
+
+  /* ---------- хиро ---------- */
+  .hero{padding:clamp(56px,9vw,120px) 0 clamp(48px,7vw,90px);display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,5vw,72px);align-items:center}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:12px;margin-bottom:26px}
+  .eyebrow::before{content:"";width:34px;height:1px;background:var(--accent);display:block}
+  h1{font-size:clamp(46px,8.4vw,104px);line-height:.92;letter-spacing:-.045em;font-weight:800;margin-bottom:26px}
+  h1 .thin{color:var(--muted);font-weight:400}
+  .lead{font-size:clamp(16px,1.5vw,19px);color:#a9b7ca;max-width:52ch;line-height:1.6}
+  .lead b{color:var(--fg);font-weight:600}
+  .hero-actions{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:10px;
+    font-size:14.5px;font-weight:600;text-decoration:none;border:1px solid var(--line-2);
+    color:var(--fg);background:transparent;transition:transform .25s var(--ease),background .25s,border-color .25s,color .25s;
+  }
+  .btn:hover{transform:translateY(-2px);border-color:#34405a;background:var(--bg-2)}
+  .btn.primary{background:var(--accent);color:#04070d;border-color:var(--accent)}
+  .btn.primary:hover{background:#7ab8ff;box-shadow:0 10px 34px -12px rgba(77,159,255,.75)}
+
+  /* ---------- терминал ---------- */
+  .term{
+    border:1px solid var(--line-2);border-radius:14px;background:linear-gradient(180deg,#0d1219,#080b11);
+    overflow:hidden;box-shadow:0 30px 70px -40px #000, 0 0 0 1px rgba(255,255,255,.02) inset;
+  }
+  .term-bar{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .term-bar i{width:10px;height:10px;border-radius:50%;display:block;background:#26303f}
+  .term-bar i:nth-child(1){background:#ff5f57}.term-bar i:nth-child(2){background:#febc2e}.term-bar i:nth-child(3){background:#28c840}
+  .term-bar span{margin-left:8px;font-family:var(--mono);font-size:11.5px;color:#5c6b80}
+  .term-body{padding:20px 18px 24px;font-family:var(--mono);font-size:12.8px;line-height:1.85;min-height:274px}
+  .term-body .ln{white-space:pre-wrap;word-break:break-word}
+  .term-body .p{color:var(--accent)}
+  .term-body .c{color:#e8e8e4}
+  .term-body .k{color:#ff8f6b}
+  .term-body .s{color:#9ed4ff}
+  .term-body .m{color:#5c6b80}
+  .caret{display:inline-block;width:7px;height:14px;background:var(--accent);vertical-align:-2px;animation:blink 1.05s steps(1) infinite}
+  @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+
+  /* ---------- бегущая строка ---------- */
+  .ticker{border-block:1px solid var(--line);overflow:hidden;padding:15px 0;background:var(--bg-2)}
+  .ticker-track{display:flex;gap:0;width:max-content;animation:scroll 34s linear infinite}
+  .ticker:hover .ticker-track{animation-play-state:paused}
+  .ticker span{
+    font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#69778c;
+    padding:0 26px;display:flex;align-items:center;gap:26px;white-space:nowrap;
+  }
+  .ticker span::after{content:"◆";font-size:8px;color:var(--accent)}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ---------- секции ---------- */
+  section{padding:clamp(64px,9vw,118px) 0;position:relative}
+  .sec-head{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,56px);align-items:start;margin-bottom:clamp(40px,5vw,64px)}
+  .sec-num{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.12em;padding-top:9px}
+  .sec-title{font-size:clamp(28px,4vw,46px);line-height:1.05;letter-spacing:-.035em;font-weight:700}
+  .sec-title small{display:block;color:var(--muted);font-weight:400;font-size:clamp(14px,1.4vw,17px);letter-spacing:-.01em;margin-top:12px;max-width:56ch;line-height:1.55}
+
+  /* ---------- о себе ---------- */
+  .about-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(28px,5vw,64px)}
+  .about-text p{font-size:clamp(15px,1.5vw,17.5px);color:#a9b7ca;line-height:1.72;margin-bottom:18px}
+  .about-text p b{color:var(--fg);font-weight:600}
+  .about-text .quote{
+    border-left:2px solid var(--accent);padding-left:18px;color:var(--muted);font-style:normal;
+    font-size:15px;line-height:1.65;margin-top:26px;
+  }
+  .facts{border-top:1px solid var(--line)}
+  .fact{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+  .fact dt{color:var(--muted)}
+  .fact dd{text-align:right;font-weight:500}
+  .fact dd .mono{font-family:var(--mono);font-size:13px;color:var(--accent)}
+
+  /* ---------- стек ---------- */
+  .stack{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--line)}
+  .row{
+    display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:18px;
+    padding:22px 20px 22px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;
+    transition:background .25s,padding .25s var(--ease);position:relative;
+  }
+  .row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:var(--accent-dim);transition:width .3s var(--ease)}
+  .row:hover::before{width:100%}
+  .row:hover{padding-left:12px}
+  .row .idx{font-family:var(--mono);font-size:11px;color:#4f5d72;position:relative;z-index:1;padding-left:4px}
+  .row .name{position:relative;z-index:1}
+  .row .name strong{display:block;font-size:16.5px;font-weight:600;letter-spacing:-.01em;margin-bottom:3px}
+  .row .name em{font-style:normal;font-size:13px;color:var(--muted)}
+  .row .lvl{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;position:relative;z-index:1}
+  .row .lvl.hot{color:var(--accent)}
+
+  /* ---------- проект ---------- */
+  .project{
+    border:1px solid var(--line-2);border-radius:16px;overflow:hidden;
+    background:linear-gradient(160deg,#0d1219,#07090d 55%);
+  }
+  .project-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding:clamp(24px,3vw,38px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .project-top h3{font-size:clamp(22px,2.6vw,30px);letter-spacing:-.03em;line-height:1.1}
+  .project-top h3 span{font-family:var(--mono);font-size:14px;color:var(--accent);display:block;margin-bottom:10px;letter-spacing:.06em;font-weight:500}
+  .project-top p{color:var(--muted);font-size:14.5px;max-width:44ch;line-height:1.6;margin-top:12px}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:0}
+  .tag{font-family:var(--mono);font-size:11px;color:#9fb0c6;border:1px solid var(--line-2);padding:6px 11px;border-radius:999px;letter-spacing:.03em}
+  .code{padding:clamp(18px,3vw,26px) clamp(20px,3vw,32px);font-family:var(--mono);font-size:12.6px;line-height:1.85;overflow-x:auto;background:#05070b}
+  .code pre{white-space:pre}
+  .code .c1{color:#5c6b80}
+  .code .c2{color:#4d9fff}
+  .code .c3{color:#9ed4ff}
+  .code .c4{color:#ff8f6b}
+  .code .c5{color:#e8e8e4}
+  .project-feats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+  .feat{padding:22px clamp(20px,3vw,30px);border-right:1px solid var(--line)}
+  .feat:last-child{border-right:0}
+  .feat b{display:block;font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.1em;margin-bottom:9px}
+  .feat span{font-size:13.5px;color:#9aabc2;line-height:1.55;display:block}
+
+  /* ---------- контакт ---------- */
+  .contact{padding:clamp(70px,10vw,130px) 0 60px;border-top:1px solid var(--line)}
+  .contact .sec-title{font-size:clamp(26px,3.4vw,42px)}
+  .mail{
+    display:inline-block;font-size:clamp(26px,5.4vw,64px);font-weight:700;letter-spacing:-.04em;
+    color:var(--fg);text-decoration:none;line-height:1.12;margin:26px 0 40px;position:relative;
+    transition:color .25s;
+  }
+  .mail::after{content:"";position:absolute;left:0;bottom:6px;height:2px;width:0;background:var(--accent);transition:width .35s var(--ease)}
+  .mail:hover{color:var(--accent)}
+  .mail:hover::after{width:100%}
+  .contact-links{display:flex;gap:10px;flex-wrap:wrap}
+  .contact-links .btn:hover{color:var(--accent);border-color:var(--accent)}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:44px;margin-top:44px;border-top:1px solid var(--line);color:#5c6b80;font-size:13px;font-family:var(--mono)}
+
+  /* ---------- образование ---------- */
+  .edu{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .edu-item{background:var(--bg);padding:clamp(22px,3vw,32px)}
+  .edu-item .edu-year{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+  .edu-item h3{font-size:clamp(17px,1.8vw,20px);letter-spacing:-.02em;line-height:1.28;margin-bottom:10px;font-weight:600}
+  .edu-item p{font-size:14px;color:var(--muted);line-height:1.65}
+
+  /* ---------- анимация появления ---------- */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- адаптив ---------- */
+  @media (max-width:980px){
+    .hero{grid-template-columns:1fr;gap:40px}
+    .about-grid{grid-template-columns:1fr}
+    .stack{grid-template-columns:1fr}
+    .project-feats{grid-template-columns:1fr}
+    .feat{border-right:0;border-bottom:1px solid var(--line)}
+    .feat:last-child{border-bottom:0}
+    .nav-links{display:none}
+  }
+  @media (max-width:720px){
+    .edu{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .wrap{width:calc(100% - 32px)}
+    .status{display:none}
+    .hero-actions .btn{flex:1;justify-content:center}
+    .term-body{font-size:11.4px;min-height:250px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="grid-bg"></div>
+<div class="grain"></div>
+
+<header id="hdr">
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#top"><span class="badge">АЗ</span> Зимаков</a>
+      <div class="nav-links">
+        <a href="#about">О себе</a>
+        <a href="#stack">Стек</a>
+        <a href="#project">Проект</a>
+        <a href="#education">Образование</a>
+        <a href="#contact">Связь</a>
+      </div>
+      <div class="status"><span class="dot"></span> открыт к работе</div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Новотроицк, Оренбургская область</div>
+        <h1>Артём<br>Зимаков<span class="thin">.</span></h1>
+        <p class="lead">
+          <b>Администратор баз данных</b> и Python-разработчик.
+          Делаю инструменты, которые убирают ручную работу: разбираю код в AST,
+          собираю документацию, гоняю запросы. Без лишних зависимостей — только стандартная библиотека.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#project">Смотреть проект →</a>
+          <a class="btn" href="https://t.me/Aphoritum" target="_blank" rel="noopener">Telegram</a>
+        </div>
+      </div>
+
+      <div class="term reveal">
+        <div class="term-bar"><i></i><i></i><i></i><span>artyom@localhost: ~/docgen</span></div>
+        <div class="term-body" id="term">
+          <div class="ln"><span class="p">❯</span> <span class="c">python docgen.py example.py</span></div>
+          <div class="ln"><span class="m"># обход AST без выполнения кода</span></div>
+          <div class="ln"><span class="k">ClassDef</span> <span class="m">→</span> <span class="s">Calculator</span></div>
+          <div class="ln"><span class="k">FunctionDef</span> <span class="m">→</span> <span class="s">add, multiply_numbers</span></div>
+          <div class="ln"><span class="m">docstrings: 5 из 6</span></div>
+          <div class="ln"><span class="p">✓</span> <span class="c">Документация сохранена в: example.md</span></div>
+          <div class="ln"><span class="p">❯</span> <span class="caret"></span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Python</span><span>PostgreSQL</span><span>AST</span><span>SQL</span><span>Git</span><span>VS Code</span><span>pytest</span><span>Excel</span><span>draw.io</span>
+      <span>Python</span><span>PostgreSQL</span><span>AST</span><span>SQL</span><span>Git</span><span>VS Code</span><span>pytest</span><span>Excel</span><span>draw.io</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section id="about">
+      <div class="sec-head reveal">
+        <div class="sec-num">01 /</div>
+        <h2 class="sec-title">О себе<small>Коротко: учусь на программиста, ношусь с базами данных и пишу штуки, которые работают.</small></h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            Мне <b>19 лет</b>, я студент <b>Новотроицкого политехнического колледжа</b> по специальности
+            <b>09.02.07 «Информационные системы и программирование»</b>. Между «администратор БД» и
+            «программист» — где-то посередине: люблю, когда данные лежат правильно и по ним можно
+            пройтись запросом, а не глазами по Excel.
+          </p>
+          <p>
+            Три года учёбы дали не так много, сколько хотелось бы, поэтому добираю сам:
+            разбираюсь в <b>SQL</b>, пишу на <b>Python</b>, ковыряю стандартную библиотеку,
+            чтобы понимать, как всё устроено внутри. Считаю, что инструмент, который
+            сэкономил десять минут, уже полезен.
+          </p>
+          <div class="quote">
+            «Средство генерации документации» звучит скучно, пока не поймёшь:
+            это парсер исходников, который делает за тебя то, что никто не любит делать руками.
+          </div>
+        </div>
+        <dl class="facts reveal">
+          <div class="fact"><dt>Возраст</dt><dd>19 лет</dd></div>
+          <div class="fact"><dt>Город</dt><dd>Новотроицк</dd></div>
+          <div class="fact"><dt>Специальность</dt><dd class="mono">09.02.07</dd></div>
+          <div class="fact"><dt>Группа</dt><dd class="mono">324-ИСП-1</dd></div>
+          <div class="fact"><dt>Основной язык</dt><dd>Python 3</dd></div>
+          <div class="fact"><dt>Направление</dt><dd>БД и бэкенд</dd></div>
+          <div class="fact"><dt>Статус</dt><dd style="color:var(--accent)">Ищу работу</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="stack">
+      <div class="sec-head reveal">
+        <div class="sec-num">02 /</div>
+        <h2 class="sec-title">Стек<small>Честно: что-то на уровне «уверенно использую», что-то на уровне «разберусь». Без звёздочек в резюме.</small></h2>
+      </div>
+      <div class="stack reveal">
+        <div class="row"><span class="idx">01</span><span class="name"><strong>Python</strong><em>стандартная библиотека, ast, argparse, pathlib</em></span><span class="lvl hot">основной</span></div>
+        <div class="row"><span class="idx">02</span><span class="name"><strong>SQL и базы данных</strong><em>SELECT'ы, JOIN'ы, проектирование таблиц</em></span><span class="lvl hot">основной</span></div>
+        <div class="row"><span class="idx">03</span><span class="name"><strong>PostgreSQL</strong><em>индексы, запросы, работа со схемой</em></span><span class="lvl">учусь</span></div>
+        <div class="row"><span class="idx">04</span><span class="name"><strong>Git</strong><em>коммиты, ветки, .gitignore</em></span><span class="lvl">учусь</span></div>
+        <div class="row"><span class="idx">05</span><span class="name"><strong>VS Code</strong><em>отладчик, точки останова, терминал</em></span><span class="lvl">учусь</span></div>
+        <div class="row"><span class="idx">06</span><span class="name"><strong>pytest</strong><em>модульные тесты, фикстуры</em></span><span class="lvl">планирую учиться</span></div>
+        <div class="row"><span class="idx">07</span><span class="name"><strong>Excel и Word</strong><em>формулы, сводные, оформление документов</em></span><span class="lvl">рабочий</span></div>
+        <div class="row"><span class="idx">08</span><span class="name"><strong>draw.io</strong><em>UML: классы, последовательности, компоненты</em></span><span class="lvl hot">уверенно</span></div>
+      </div>
+    </section>
+
+    <section id="project">
+      <div class="sec-head reveal">
+        <div class="sec-num">03 /</div>
+        <h2 class="sec-title">Проект<small>Тот самый генератор документации — единственная штука в курсовой, которая реально работает.</small></h2>
+      </div>
+
+      <div class="project reveal">
+        <div class="project-top">
+          <div>
+            <h3><span>docgen.py</span>Генератор документации на основе кода</h3>
+            <p>Разбирает Python-файл в AST и собирает из него Markdown: классы, методы, функции, docstrings. Код не выполняется — только статический анализ.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">Python 3</span><span class="tag">ast</span><span class="tag">stdlib only</span><span class="tag">CLI</span><span class="tag">pytest</span>
+          </div>
+        </div>
+
+        <div class="code">
+<pre><span class="c1"># class DocGenerator(ast.NodeVisitor):</span>
+<span class="c4">def</span> <span class="c2">visit_ClassDef</span>(self, node):
+    self.current_class = node.name
+    doc = ast.get_docstring(node) <span class="c4">or</span> <span class="c3">"Описание отсутствует."</span>
+    self.lines.append(<span class="c3">f"## Класс: `{node.name}`"</span>)
+
+    methods = [n <span class="c4">for</span> n <span class="c4">in</span> node.body <span class="c4">if</span> isinstance(n, ast.FunctionDef)]
+    <span class="c4">if</span> methods:
+        self.lines.append(<span class="c3">"### Методы:"</span>)
+        <span class="c4">for</span> method <span class="c4">in</span> methods:
+            self._process_function(method, is_method=<span class="c4">True</span>)
+
+    self.current_class = <span class="c4">None</span>
+    <span class="c1"># generic_visit не вызывается — иначе методы продублируются</span>
+</pre>
+        </div>
+
+        <div class="project-feats">
+          <div class="feat"><b>ВХОД</b><span><code>python docgen.py file.py</code> — одна команда, ноль установок.</span></div>
+          <div class="feat"><b>ЛОГИКА</b><span>Обход дерева через <code>ast.NodeVisitor</code>, без выполнения исходника.</span></div>
+          <div class="feat"><b>ВЫХОД</b><span>Markdown рядом с исходником или по <code>-o/--output</code>.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="sec-head reveal">
+        <div class="sec-num">04 /</div>
+        <h2 class="sec-title">Образование<small>Три курса из четырёх — остался последний рывок.</small></h2>
+      </div>
+      <div class="edu reveal">
+        <div class="edu-item">
+          <span class="edu-year">3 курс из 4</span>
+          <h3>ГАПОУ «Новотроицкий политехнический колледж»</h3>
+          <p>Специальность 09.02.07 «Информационные системы и программирование». Оренбургская область, Новотроицк.</p>
+        </div>
+        <div class="edu-item">
+          <span class="edu-year">Направление</span>
+          <h3>Информационные системы и программирование</h3>
+          <p>Базы данных, разработка программных модулей, инструментальные средства разработки ПО. Курсовая — генератор документации на AST.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="sec-head reveal" style="margin-bottom:0">
+        <div class="sec-num">05 /</div>
+        <h2 class="sec-title">Связаться<small>Пиши, если нужен человек, который не боится ни SQL, ни чужого кода. Отвечаю быстро.</small></h2>
+      </div>
+      <a class="mail reveal" href="https://t.me/Aphoritum" target="_blank" rel="noopener">@Aphoritum</a>
+      <div class="contact-links reveal">
+        <a class="btn primary" href="https://t.me/Aphoritum" target="_blank" rel="noopener">Telegram</a>
+        <a class="btn" href="https://github.com/aphoritum" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="mailto:aphoritum@gmail.com">aphoritum@gmail.com</a>
+      </div>
+      <div class="foot">
+        <span>© 2026 Артём Зимаков</span>
+        <span>сделано руками, без конструкторов</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  // рамка хедера при скролле
+  const hdr = document.getElementById('hdr');
+  const onScroll = () => hdr.classList.toggle('scrolled', window.scrollY > 12);
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // появление блоков
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold: 0.12, rootMargin: '0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // печать в терминале
+  const term = document.getElementById('term');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (term && !reduce) {
+    const html = term.innerHTML;
+    term.style.visibility = 'hidden';
+    const lines = term.querySelectorAll('.ln').length;
+    let i = 0;
+    const tick = () => {
+      if (i >= lines) { term.innerHTML = html; term.style.visibility = 'visible'; return; }
+      const all = Array.from(term.querySelectorAll('.ln'));
+      all.forEach((el, idx) => { el.style.opacity = idx <= i ? '1' : '0'; });
+      i++;
+      setTimeout(tick, 260);
+    };
+    term.querySelectorAll('.ln').forEach(el => el.style.opacity = '0');
+    term.style.visibility = 'visible';
+    setTimeout(tick, 380);
+  }
+</script>
+</body>
+</html>
