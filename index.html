@@ -75,7 +75,72 @@
   }
 
   /* ---------- хиро ---------- */
-  .hero{padding:clamp(56px,9vw,120px) 0 clamp(48px,7vw,90px);display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,5vw,72px);align-items:center}
+  .hero{padding:clamp(56px,9vw,120px) 0 clamp(48px,7vw,90px);display:grid;grid-template-columns:1.45fr .55fr;gap:clamp(30px,4.5vw,60px);align-items:center}
+  .hero-left{display:flex;gap:clamp(18px,2.4vw,32px);align-items:flex-start}
+  .hero-copy{min-width:0;flex:1 1 auto}
+  /* ФОТО: чтобы поставить свою картинку, замени файл photo-blue.jpg рядом с index.html
+     либо поменяй имя файла в атрибуте src у картинки в блоке .photo */
+  @property --ring-angle{syntax:'<angle>';initial-value:0deg;inherits:true}
+
+  .photo{
+    flex:0 0 auto;width:clamp(104px,14vw,180px);aspect-ratio:1/1;
+    position:relative;display:block;padding:8px;border-radius:18px;
+    background:#070a12;
+    box-shadow:inset 0 0 0 1px rgba(77,159,255,.10), 0 18px 46px -28px #000;
+    animation:ring-spin 4.5s linear infinite;
+    transition:transform .3s var(--ease),filter .3s var(--ease);
+    filter:drop-shadow(0 18px 30px rgba(0,0,0,.55));
+  }
+  /* мягкий ореол - тот же бегущий градиент, размытый */
+  .photo::before{
+    content:"";position:absolute;inset:-6px;border-radius:24px;
+    background:conic-gradient(from var(--ring-angle),
+      transparent 0deg,
+      rgba(59,142,240,.06) 60deg,
+      rgba(77,159,255,.26) 175deg,
+      rgba(77,159,255,.62) 240deg,
+      rgba(124,109,240,.80) 295deg,
+      rgba(155,139,255,.55) 330deg,
+      transparent 356deg);
+    filter:blur(11px);opacity:.8;pointer-events:none;z-index:0;
+  }
+  /* дальняя широкая аура */
+  .photo::after{
+    content:"";position:absolute;inset:-16px;border-radius:30px;
+    background:conic-gradient(from var(--ring-angle),
+      transparent 0deg 200deg,
+      rgba(77,159,255,.28) 265deg,
+      rgba(139,123,255,.36) 315deg,
+      transparent 350deg);
+    filter:blur(22px);opacity:.55;pointer-events:none;z-index:0;
+  }
+  .photo:hover{transform:translateY(-3px);filter:drop-shadow(0 22px 34px rgba(59,142,240,.4))}
+  @keyframes ring-spin{to{--ring-angle:360deg}}
+
+  /* ---------- бегущий мазок по периметру: тонкий хвост -> толстая головка ---------- */
+  .ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:3}
+  .comet{
+    fill:#9b8bff;transform-box:fill-box;transform-origin:center;
+    animation:comet 4.5s linear infinite;
+    animation-delay:calc(var(--d) * -4.5s);
+    will-change:transform,opacity;
+  }
+  @keyframes comet{
+    0%   {transform:scale(1);   opacity:1;   fill:#cbbcff}
+    10%  {transform:scale(.88); opacity:.85; fill:#a596ff}
+    25%  {transform:scale(.68); opacity:.58; fill:#7c6df0}
+    40%  {transform:scale(.46); opacity:.30; fill:#4d9fff}
+    52%  {transform:scale(.26); opacity:.11; fill:#2f6df0}
+    58%  {transform:scale(.13); opacity:.03; fill:#2f6df0}
+    59%,100%{transform:scale(0); opacity:0; fill:#2f6df0}
+  }
+
+  /* фото уже в синем дуотоне, доп. фильтры не нужны.
+     для обычной цветной фотки добавь filter:grayscale(1) contrast(1.05) */
+  .photo img{
+    width:100%;height:100%;object-fit:cover;display:block;
+    border-radius:12px;background:#000;position:relative;z-index:1;
+  }
   .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:12px;margin-bottom:26px}
   .eyebrow::before{content:"";width:34px;height:1px;background:var(--accent);display:block}
   h1{font-size:clamp(46px,8.4vw,104px);line-height:.92;letter-spacing:-.045em;font-weight:800;margin-bottom:26px}
@@ -225,6 +290,7 @@
   /* ---------- адаптив ---------- */
   @media (max-width:980px){
     .hero{grid-template-columns:1fr;gap:40px}
+    .photo{width:clamp(88px,18vw,132px)}
     .about-grid{grid-template-columns:1fr}
     .stack{grid-template-columns:1fr}
     .project-feats{grid-template-columns:1fr}
@@ -240,10 +306,15 @@
     .wrap{width:calc(100% - 32px)}
     .status{display:none}
     .hero-actions .btn{flex:1;justify-content:center}
+    .hero-left{gap:14px}
+    .photo{width:78px;border-radius:10px}
+    h1{font-size:clamp(34px,10vw,46px)}
     .term-body{font-size:11.4px;min-height:250px}
   }
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
+    .photo::before{opacity:.35}
+    .comet{animation:none!important;opacity:.5;transform:scale(.55)}
     .reveal{opacity:1;transform:none}
     html{scroll-behavior:auto}
   }
@@ -274,17 +345,24 @@
 <main id="top">
   <div class="wrap">
     <section class="hero">
-      <div>
-        <div class="eyebrow">Новотроицк, Оренбургская область</div>
-        <h1>Артём<br>Зимаков<span class="thin">.</span></h1>
-        <p class="lead">
-          <b>Администратор баз данных</b> и Python-разработчик.
-          Делаю инструменты, которые убирают ручную работу: разбираю код в AST,
-          собираю документацию, гоняю запросы. Без лишних зависимостей — только стандартная библиотека.
-        </p>
-        <div class="hero-actions">
-          <a class="btn primary" href="#project">Смотреть проект →</a>
-          <a class="btn" href="https://t.me/Aphoritum" target="_blank" rel="noopener">Telegram</a>
+      <div class="hero-left">
+        <!-- СЮДА вставляется фото: замени photo.jpg на свой файл (квадратный лучше всего) -->
+        <a class="photo" href="#about" title="Артём Зимаков">
+          <img src="photo-blue.jpg" alt="Артём Зимаков" width="900" height="900">
+          <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="comet" cx="13.70" cy="3.20" r="2.1" style="--d:0.0000"/><circle class="comet" cx="16.94" cy="3.20" r="2.1" style="--d:0.0091"/><circle class="comet" cx="20.18" cy="3.20" r="2.1" style="--d:0.0182"/><circle class="comet" cx="23.42" cy="3.20" r="2.1" style="--d:0.0273"/><circle class="comet" cx="26.66" cy="3.20" r="2.1" style="--d:0.0364"/><circle class="comet" cx="29.90" cy="3.20" r="2.1" style="--d:0.0455"/><circle class="comet" cx="33.14" cy="3.20" r="2.1" style="--d:0.0545"/><circle class="comet" cx="36.38" cy="3.20" r="2.1" style="--d:0.0636"/><circle class="comet" cx="39.62" cy="3.20" r="2.1" style="--d:0.0727"/><circle class="comet" cx="42.86" cy="3.20" r="2.1" style="--d:0.0818"/><circle class="comet" cx="46.10" cy="3.20" r="2.1" style="--d:0.0909"/><circle class="comet" cx="49.34" cy="3.20" r="2.1" style="--d:0.1000"/><circle class="comet" cx="52.58" cy="3.20" r="2.1" style="--d:0.1091"/><circle class="comet" cx="55.82" cy="3.20" r="2.1" style="--d:0.1182"/><circle class="comet" cx="59.06" cy="3.20" r="2.1" style="--d:0.1273"/><circle class="comet" cx="62.30" cy="3.20" r="2.1" style="--d:0.1364"/><circle class="comet" cx="65.54" cy="3.20" r="2.1" style="--d:0.1455"/><circle class="comet" cx="68.78" cy="3.20" r="2.1" style="--d:0.1545"/><circle class="comet" cx="72.02" cy="3.20" r="2.1" style="--d:0.1636"/><circle class="comet" cx="75.26" cy="3.20" r="2.1" style="--d:0.1727"/><circle class="comet" cx="78.50" cy="3.20" r="2.1" style="--d:0.1818"/><circle class="comet" cx="81.73" cy="3.20" r="2.1" style="--d:0.1909"/><circle class="comet" cx="84.97" cy="3.20" r="2.1" style="--d:0.2000"/><circle class="comet" cx="88.20" cy="3.37" r="2.1" style="--d:0.2091"/><circle class="comet" cx="91.25" cy="4.44" r="2.1" style="--d:0.2182"/><circle class="comet" cx="93.83" cy="6.38" r="2.1" style="--d:0.2273"/><circle class="comet" cx="95.70" cy="9.01" r="2.1" style="--d:0.2364"/><circle class="comet" cx="96.68" cy="12.09" r="2.1" style="--d:0.2455"/><circle class="comet" cx="96.80" cy="15.32" r="2.1" style="--d:0.2545"/><circle class="comet" cx="96.80" cy="18.56" r="2.1" style="--d:0.2636"/><circle class="comet" cx="96.80" cy="21.80" r="2.1" style="--d:0.2727"/><circle class="comet" cx="96.80" cy="25.04" r="2.1" style="--d:0.2818"/><circle class="comet" cx="96.80" cy="28.28" r="2.1" style="--d:0.2909"/><circle class="comet" cx="96.80" cy="31.52" r="2.1" style="--d:0.3000"/><circle class="comet" cx="96.80" cy="34.76" r="2.1" style="--d:0.3091"/><circle class="comet" cx="96.80" cy="38.00" r="2.1" style="--d:0.3182"/><circle class="comet" cx="96.80" cy="41.24" r="2.1" style="--d:0.3273"/><circle class="comet" cx="96.80" cy="44.48" r="2.1" style="--d:0.3364"/><circle class="comet" cx="96.80" cy="47.72" r="2.1" style="--d:0.3455"/><circle class="comet" cx="96.80" cy="50.96" r="2.1" style="--d:0.3545"/><circle class="comet" cx="96.80" cy="54.20" r="2.1" style="--d:0.3636"/><circle class="comet" cx="96.80" cy="57.44" r="2.1" style="--d:0.3727"/><circle class="comet" cx="96.80" cy="60.68" r="2.1" style="--d:0.3818"/><circle class="comet" cx="96.80" cy="63.92" r="2.1" style="--d:0.3909"/><circle class="comet" cx="96.80" cy="67.16" r="2.1" style="--d:0.4000"/><circle class="comet" cx="96.80" cy="70.40" r="2.1" style="--d:0.4091"/><circle class="comet" cx="96.80" cy="73.64" r="2.1" style="--d:0.4182"/><circle class="comet" cx="96.80" cy="76.88" r="2.1" style="--d:0.4273"/><circle class="comet" cx="96.80" cy="80.12" r="2.1" style="--d:0.4364"/><circle class="comet" cx="96.80" cy="83.35" r="2.1" style="--d:0.4455"/><circle class="comet" cx="96.80" cy="86.59" r="2.1" style="--d:0.4545"/><circle class="comet" cx="96.21" cy="89.77" r="2.1" style="--d:0.4636"/><circle class="comet" cx="94.69" cy="92.61" r="2.1" style="--d:0.4727"/><circle class="comet" cx="92.38" cy="94.86" r="2.1" style="--d:0.4818"/><circle class="comet" cx="89.49" cy="96.30" r="2.1" style="--d:0.4909"/><circle class="comet" cx="86.30" cy="96.80" r="2.1" style="--d:0.5000"/><circle class="comet" cx="83.06" cy="96.80" r="2.1" style="--d:0.5091"/><circle class="comet" cx="79.82" cy="96.80" r="2.1" style="--d:0.5182"/><circle class="comet" cx="76.58" cy="96.80" r="2.1" style="--d:0.5273"/><circle class="comet" cx="73.34" cy="96.80" r="2.1" style="--d:0.5364"/><circle class="comet" cx="70.10" cy="96.80" r="2.1" style="--d:0.5455"/><circle class="comet" cx="66.86" cy="96.80" r="2.1" style="--d:0.5545"/><circle class="comet" cx="63.62" cy="96.80" r="2.1" style="--d:0.5636"/><circle class="comet" cx="60.38" cy="96.80" r="2.1" style="--d:0.5727"/><circle class="comet" cx="57.14" cy="96.80" r="2.1" style="--d:0.5818"/><circle class="comet" cx="53.90" cy="96.80" r="2.1" style="--d:0.5909"/><circle class="comet" cx="50.66" cy="96.80" r="2.1" style="--d:0.6000"/><circle class="comet" cx="47.42" cy="96.80" r="2.1" style="--d:0.6091"/><circle class="comet" cx="44.18" cy="96.80" r="2.1" style="--d:0.6182"/><circle class="comet" cx="40.94" cy="96.80" r="2.1" style="--d:0.6273"/><circle class="comet" cx="37.70" cy="96.80" r="2.1" style="--d:0.6364"/><circle class="comet" cx="34.46" cy="96.80" r="2.1" style="--d:0.6455"/><circle class="comet" cx="31.22" cy="96.80" r="2.1" style="--d:0.6545"/><circle class="comet" cx="27.98" cy="96.80" r="2.1" style="--d:0.6636"/><circle class="comet" cx="24.74" cy="96.80" r="2.1" style="--d:0.6727"/><circle class="comet" cx="21.50" cy="96.80" r="2.1" style="--d:0.6818"/><circle class="comet" cx="18.27" cy="96.80" r="2.1" style="--d:0.6909"/><circle class="comet" cx="15.03" cy="96.80" r="2.1" style="--d:0.7000"/><circle class="comet" cx="11.80" cy="96.63" r="2.1" style="--d:0.7091"/><circle class="comet" cx="8.75" cy="95.56" r="2.1" style="--d:0.7182"/><circle class="comet" cx="6.17" cy="93.62" r="2.1" style="--d:0.7273"/><circle class="comet" cx="4.30" cy="90.99" r="2.1" style="--d:0.7364"/><circle class="comet" cx="3.32" cy="87.91" r="2.1" style="--d:0.7455"/><circle class="comet" cx="3.20" cy="84.68" r="2.1" style="--d:0.7545"/><circle class="comet" cx="3.20" cy="81.44" r="2.1" style="--d:0.7636"/><circle class="comet" cx="3.20" cy="78.20" r="2.1" style="--d:0.7727"/><circle class="comet" cx="3.20" cy="74.96" r="2.1" style="--d:0.7818"/><circle class="comet" cx="3.20" cy="71.72" r="2.1" style="--d:0.7909"/><circle class="comet" cx="3.20" cy="68.48" r="2.1" style="--d:0.8000"/><circle class="comet" cx="3.20" cy="65.24" r="2.1" style="--d:0.8091"/><circle class="comet" cx="3.20" cy="62.00" r="2.1" style="--d:0.8182"/><circle class="comet" cx="3.20" cy="58.76" r="2.1" style="--d:0.8273"/><circle class="comet" cx="3.20" cy="55.52" r="2.1" style="--d:0.8364"/><circle class="comet" cx="3.20" cy="52.28" r="2.1" style="--d:0.8455"/><circle class="comet" cx="3.20" cy="49.04" r="2.1" style="--d:0.8545"/><circle class="comet" cx="3.20" cy="45.80" r="2.1" style="--d:0.8636"/><circle class="comet" cx="3.20" cy="42.56" r="2.1" style="--d:0.8727"/><circle class="comet" cx="3.20" cy="39.32" r="2.1" style="--d:0.8818"/><circle class="comet" cx="3.20" cy="36.08" r="2.1" style="--d:0.8909"/><circle class="comet" cx="3.20" cy="32.84" r="2.1" style="--d:0.9000"/><circle class="comet" cx="3.20" cy="29.60" r="2.1" style="--d:0.9091"/><circle class="comet" cx="3.20" cy="26.36" r="2.1" style="--d:0.9182"/><circle class="comet" cx="3.20" cy="23.12" r="2.1" style="--d:0.9273"/><circle class="comet" cx="3.20" cy="19.88" r="2.1" style="--d:0.9364"/><circle class="comet" cx="3.20" cy="16.65" r="2.1" style="--d:0.9455"/><circle class="comet" cx="3.20" cy="13.41" r="2.1" style="--d:0.9545"/><circle class="comet" cx="3.79" cy="10.23" r="2.1" style="--d:0.9636"/><circle class="comet" cx="5.31" cy="7.39" r="2.1" style="--d:0.9727"/><circle class="comet" cx="7.62" cy="5.14" r="2.1" style="--d:0.9818"/><circle class="comet" cx="10.51" cy="3.70" r="2.1" style="--d:0.9909"/></svg>
+        </a>
+        <div class="hero-copy">
+          <div class="eyebrow">Новотроицк, Оренбургская область</div>
+          <h1>Артём<br>Зимаков<span class="thin">.</span></h1>
+          <p class="lead">
+            <b>Администратор баз данных</b> и Python-разработчик.
+            Делаю инструменты, которые убирают ручную работу: разбираю код в AST,
+            собираю документацию, гоняю запросы. Без лишних зависимостей - только стандартная библиотека.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#project">Смотреть проект →</a>
+            <a class="btn" href="https://t.me/Aphoritum" target="_blank" rel="noopener">Telegram</a>
+          </div>
         </div>
       </div>
 
