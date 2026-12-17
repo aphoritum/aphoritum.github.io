@@ -1,1 +1,896 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Три лучших друга, которые не разошлись после школы</title>
+<meta name="description" content="Три друга, которые не разошлись после школы. Общая история, архив и знакомство с каждым.">
+<meta name="theme-color" content="#05070c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2305070c'/%3E%3Ctext x='32' y='45' font-family='Arial' font-size='30' font-weight='700' text-anchor='middle' fill='%234d9fff'%3E3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#05070c;
+    --bg-2:#080b13;
+    --ink:#eef2f8;
+    --muted:#8b95a8;
+    --line:rgba(255,255,255,.09);
+    --accent:#4d9fff;
+    --accent-soft:rgba(77,159,255,.22);
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --maxw:1180px;
+    --radius:22px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:"Golos Text",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:17px;line-height:1.55;letter-spacing:-.01em;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+    position:relative;
+  }
+  /* раскиданные надписи по всему полотну */
+  .wordlayer{
+    position:absolute;inset:0;z-index:30;pointer-events:none;overflow:hidden;
+    user-select:none;-webkit-user-select:none;
+  }
+  .wordlayer__item{
+    position:absolute;font-family:"Unbounded",sans-serif;font-weight:700;
+    color:#fff;letter-spacing:-.02em;white-space:nowrap;line-height:1;
+    transition:color .7s var(--ease);will-change:transform;
+  }
+  /* мягкое свечение цвета активного героя */
+  body::after{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(70vmax 55vmax at 50% 8%,var(--accent-soft),transparent 70%);
+    opacity:.75;transition:background .7s var(--ease);
+  }
+  h1,h2,h3{font-family:"Unbounded","Golos Text",system-ui,sans-serif;letter-spacing:-.03em;line-height:1.05;margin:0;font-weight:500}
+  p{margin:0}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .sr-only{
+    position:absolute;width:1px;height:1px;margin:-1px;padding:0;
+    overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+  }
 
+  .wrap{width:min(var(--maxw),calc(100% - 48px));margin-inline:auto;position:relative;z-index:2}
+
+  /* ---------------- верхняя панель ---------------- */
+  .topbar{
+    position:fixed;inset:0 0 auto 0;z-index:40;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 28px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);
+    transition:background .4s,color .4s,border-color .4s;
+    border-bottom:1px solid transparent;
+  }
+  .topbar.scrolled{
+    background:rgba(5,7,12,.72);backdrop-filter:blur(14px) saturate(140%);
+    border-bottom-color:var(--line);
+  }
+  .topbar b{color:var(--ink);font-weight:600;letter-spacing:.1em}
+  .topbar .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:middle;transition:background .7s var(--ease)}
+
+  /* ---------------- первый экран ---------------- */
+  .hero{
+    min-height:100vh;min-height:100svh;position:relative;display:grid;place-items:center;
+    padding:140px 24px 120px;overflow:hidden;isolation:isolate;
+  }
+  .collage{
+    position:absolute;inset:-12%;z-index:-2;pointer-events:none;
+    background-image:
+      linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px),
+      linear-gradient(0deg,rgba(255,255,255,.03) 1px,transparent 1px);
+    background-size:120px 120px;
+  }
+  .collage:has(.collage__tile){background-image:none}
+  .collage__tile{
+    position:absolute;border-radius:14px;overflow:hidden;
+    background-size:cover;background-position:center;
+    filter:blur(26px) saturate(.55) brightness(.6) contrast(1.15);
+    opacity:.55;will-change:transform;
+    animation:drift 46s ease-in-out infinite alternate;
+  }
+  .collage__tile:nth-child(3n){animation-duration:62s}
+  .collage__tile:nth-child(3n+1){animation-duration:54s;animation-direction:alternate-reverse}
+  @keyframes drift{
+    from{transform:translate3d(0,0,0) scale(1.02) rotate(-2deg)}
+    to{transform:translate3d(0,-4%,0) scale(1.12) rotate(2deg)}
+  }
+  .hero__veil{
+    position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(80vmax 60vmax at 50% 40%,transparent,rgba(5,7,12,.72) 62%,var(--bg) 100%),
+      linear-gradient(180deg,rgba(5,7,12,.85),rgba(5,7,12,.55) 40%,var(--bg) 96%);
+  }
+  .grain{
+    position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.15;
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+    mix-blend-mode:overlay;
+  }
+
+  /* заголовок распределён по ширине, а не столбом */
+  .hero__inner{text-align:center;width:100%;max-width:min(1180px,96vw)}
+  .hero__title{
+    font-size:clamp(1.7rem,5vw,4.6rem);
+    letter-spacing:-.045em;
+    text-wrap:balance;
+    text-align-last:center;
+    margin-inline:auto;
+    width:100%;
+  }
+  @media (max-width:900px){
+    /* на узком экране тоже во всю ширину, без узкой колонки */
+    .hero__title{font-size:clamp(1.5rem,7.4vw,3.1rem);max-width:none}
+    .hero__inner{max-width:min(1180px,94vw)}
+  }
+  .hero__title em{font-style:normal;color:var(--accent);transition:color .7s var(--ease)}
+  .hero__meta{
+    margin-top:clamp(22px,4vh,40px);font-size:12px;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--muted);display:flex;gap:18px;justify-content:center;align-items:center;flex-wrap:wrap;
+  }
+  .hero__meta i{font-style:normal;opacity:.4}
+
+  .scrollcue{
+    position:absolute;bottom:34px;left:50%;transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+    font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);
+    text-decoration:none;
+  }
+  .scrollcue span{
+    width:1px;height:52px;background:linear-gradient(180deg,var(--accent),transparent);
+    animation:cue 2.4s ease-in-out infinite;transform-origin:top;
+  }
+  @keyframes cue{0%,100%{transform:scaleY(.35);opacity:.35}50%{transform:scaleY(1);opacity:1}}
+  a.scrollcue:hover{color:var(--ink)}
+
+  /* ---------------- второй экран: общая фотка ---------------- */
+  .group{position:relative;padding:clamp(70px,10vh,130px) 0 clamp(60px,9vh,110px);z-index:2}
+  .group__head{
+    display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
+    margin-bottom:26px;flex-wrap:wrap;
+  }
+  .kicker{
+    font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);
+    display:flex;align-items:center;gap:10px;
+  }
+  .kicker::before{content:"";width:26px;height:1px;background:var(--accent);transition:background .7s var(--ease)}
+  .group__frame{
+    position:relative;border-radius:var(--radius);overflow:hidden;
+    background:linear-gradient(140deg,#0b1120,#060910 60%,#0a0f1c);
+    border:1px solid var(--line);
+    box-shadow:0 60px 120px -60px #000,0 0 0 1px rgba(255,255,255,.02) inset;
+    aspect-ratio:16/9;
+  }
+  .group__frame img{
+    width:100%;height:100%;object-fit:cover;object-position:center;
+    transform:scale(1.02);transition:transform 1.4s var(--ease),filter .8s;
+    filter:saturate(.95) contrast(1.04);
+  }
+  .group__frame:hover img{transform:scale(1.05)}
+  .group__frame.placeholder{
+    display:grid;place-items:center;text-align:center;padding:24px;
+    background:
+      radial-gradient(60% 60% at 30% 20%,rgba(77,159,255,.16),transparent 70%),
+      radial-gradient(50% 50% at 75% 80%,rgba(169,112,255,.14),transparent 70%),
+      linear-gradient(140deg,#0a0e18,#05070c);
+  }
+  .group__frame.placeholder span{
+    font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);max-width:34ch;
+  }
+  .group__cta{
+    display:flex;align-items:center;justify-content:space-between;gap:22px;
+    margin-top:24px;flex-wrap:wrap;
+  }
+  .group__cta p{color:var(--muted);max-width:46ch;font-size:15px}
+  .group__cta p b{color:var(--ink);font-weight:600}
+
+  .btn{
+    --c:var(--accent);
+    display:inline-flex;align-items:center;gap:12px;
+    padding:16px 30px;border-radius:100px;border:0;cursor:pointer;
+    font:600 15px/1 "Golos Text",sans-serif;letter-spacing:.02em;
+    color:#05070c;background:var(--c);
+    box-shadow:0 14px 40px -16px var(--c),0 0 0 1px rgba(255,255,255,.14) inset;
+    transition:transform .28s var(--ease),box-shadow .28s var(--ease),background .7s var(--ease),filter .28s;
+    position:relative;overflow:hidden;
+  }
+  .btn:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 22px 54px -18px var(--c)}
+  .btn:active{transform:translateY(0) scale(.985)}
+  .btn:focus-visible{outline:2px solid #fff;outline-offset:4px}
+  .btn svg{width:16px;height:16px;transition:transform .3s var(--ease)}
+  .btn:hover svg{transform:translateY(3px)}
+  .btn.is-done{background:#171c28;color:var(--ink);box-shadow:0 0 0 1px var(--line) inset}
+
+  /* ---------------- знакомство ---------------- */
+  .team{padding:clamp(40px,7vh,90px) 0 clamp(80px,12vh,150px);position:relative;z-index:2}
+  .team__head{display:flex;align-items:flex-end;justify-content:space-between;gap:26px;flex-wrap:wrap;margin-bottom:34px}
+  .team__head h2{font-size:clamp(1.6rem,4vw,3rem);margin-top:14px}
+  .team__head p{color:var(--muted);max-width:40ch;font-size:15px}
+  .team__head p b{color:var(--ink);font-weight:600}
+
+  .cards{
+    display:flex;align-items:stretch;gap:20px;
+    transition:gap .55s var(--ease);
+  }
+  .cards.is-focused{gap:0}
+  /* при раскрытии снимаем ступенчатую задержку - иначе раскрытие тормозит */
+  .cards.is-focused .card{transition-delay:0s!important}
+  /* при сворачивании ширина должна меняться мгновенно: если анимировать
+     flex-grow, карточки проходят через узкие ширины, текст ломается по буквам
+     и страница на миг раздувается на весь экран. Оставляем только фейд. */
+  .cards.is-collapsing .card{
+    transition-delay:0s!important;
+    overflow:hidden;
+  }
+  /* на время сворачивания: не даём фото и тексту раздуть карточку,
+     пока она едет обратно из широкой раскладки в колонку */
+  .cards.is-collapsing .card__photo{max-width:300px}
+  .cards.is-collapsing .card__body{min-width:240px}
+  /* карточки не тянутся по высоте - иначе сжатая карточка раздувает секцию */
+  .cards.is-focused{align-items:flex-start}
+
+  .card{
+    position:relative;border-radius:var(--radius);
+    background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+    border:1px solid var(--line);
+    padding:18px;display:flex;flex-direction:column;gap:16px;
+    flex:1 1 0;min-width:0;max-width:100%;
+    opacity:0;transform:translateY(34px);
+    transition:opacity .7s var(--ease),transform .7s var(--ease),
+               border-color .5s,box-shadow .5s,padding .45s var(--ease),
+               max-width .55s var(--ease),flex-grow .5s var(--ease);
+    isolation:isolate;
+  }
+  .card::before{
+    content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+    background:radial-gradient(120% 70% at 50% -10%,var(--p-soft),transparent 62%);
+    opacity:0;transition:opacity .55s var(--ease);
+  }
+  .cards.is-open .card{opacity:1;transform:none}
+  .cards.is-open .card:nth-child(2){transition-delay:.08s}
+  .cards.is-open .card:nth-child(3){transition-delay:.16s}
+  .card:hover::before,.card:focus-within::before,.card.is-active::before{opacity:1}
+  .card:hover{border-color:color-mix(in srgb,var(--p) 45%,var(--line));box-shadow:0 40px 90px -50px var(--p)}
+
+  /* --- фото --- */
+  .card__photo{
+    position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/5;
+    background:linear-gradient(150deg,#0c1220,#070a12);
+    isolation:isolate;flex:0 0 auto;
+  }
+  .card__photo img{
+    width:100%;height:100%;object-fit:cover;object-position:center 20%;
+    filter:grayscale(.85) contrast(1.06) brightness(.92);
+    transition:filter .6s var(--ease),transform .9s var(--ease);
+  }
+  .card:hover .card__photo img,.card:focus-within .card__photo img,
+  .card.is-active .card__photo img{filter:grayscale(0) contrast(1.02);transform:scale(1.03)}
+  .card__photo::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(190deg,transparent 40%,var(--p) 190%);
+    mix-blend-mode:soft-light;opacity:.9;transition:opacity .5s;
+  }
+  .card__photo.placeholder::before{
+    content:attr(data-initial);
+    position:absolute;inset:0;display:grid;place-items:center;
+    font-family:"Unbounded",sans-serif;font-size:clamp(3rem,7vw,5rem);font-weight:700;
+    color:color-mix(in srgb,var(--p) 70%,#fff 10%);
+    background:radial-gradient(80% 70% at 50% 30%,var(--p-soft),transparent 70%),linear-gradient(150deg,#0b1120,#05070c);
+    letter-spacing:-.04em;
+  }
+  /* кнопка «открыть описание», лежит поверх фото */
+  .card__open{
+    position:absolute;inset:0;z-index:4;border:0;padding:0;
+    background:transparent;cursor:zoom-in;border-radius:16px;
+    display:flex;align-items:flex-end;justify-content:center;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .card__open:focus-visible{outline:2px solid var(--p);outline-offset:-4px}
+  .card.is-active .card__open{cursor:zoom-out}
+  .card__hint{
+    margin-bottom:12px;padding:7px 13px;border-radius:100px;
+    font:600 11px/1 "Golos Text",sans-serif;letter-spacing:.12em;text-transform:uppercase;
+    color:#05070c;background:var(--p);
+    opacity:0;transform:translateY(6px);
+    transition:opacity .35s var(--ease),transform .35s var(--ease);
+    box-shadow:0 10px 26px -12px var(--p);
+  }
+  .card:hover .card__hint,.card__open:focus-visible .card__hint{opacity:1;transform:none}
+  .card.is-active .card__hint{opacity:0}
+
+  /* --- тело карточки --- */
+  .card__body{display:flex;flex-direction:column;gap:10px;flex:1;min-width:0}
+  .card .role{
+    font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--p);font-weight:600;line-height:1.4;
+  }
+  .card h3{font-size:clamp(1.25rem,2.1vw,1.6rem);font-weight:500}
+  .card .bio{color:var(--muted);font-size:14.5px;line-height:1.6}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:0;padding:6px 0 0;list-style:none}
+  .chips li{
+    list-style:none;font-size:11px;letter-spacing:.06em;
+    padding:6px 11px;border-radius:100px;
+    border:1px solid color-mix(in srgb,var(--p) 34%,transparent);
+    color:color-mix(in srgb,var(--p) 78%,#fff 22%);
+    background:color-mix(in srgb,var(--p) 10%,transparent);
+  }
+
+  /* --- подробности, раскрываются по клику --- */
+  .card__more{
+    opacity:0;max-height:0;overflow:hidden;margin-top:0;
+    transition:opacity .45s var(--ease),max-height .7s var(--ease),margin-top .45s var(--ease);
+  }
+  .card.is-active .card__more{opacity:1;max-height:2400px;margin-top:8px}
+  .card__more .divider{
+    height:1px;background:linear-gradient(90deg,var(--p),transparent);
+    opacity:.5;margin:0 0 14px;
+  }
+  .facts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+  .facts li{
+    position:relative;padding-left:20px;
+    font-size:14.5px;line-height:1.55;color:var(--muted);
+  }
+  .facts li::before{
+    content:"";position:absolute;left:2px;top:.58em;width:6px;height:6px;border-radius:50%;
+    background:var(--p);box-shadow:0 0 10px var(--p);
+  }
+  .facts li b{color:var(--ink);font-weight:600}
+  .card__close{
+    margin-top:16px;align-self:flex-start;
+    padding:10px 18px;border-radius:100px;cursor:pointer;
+    font:600 12px/1 "Golos Text",sans-serif;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ink);background:transparent;
+    border:1px solid color-mix(in srgb,var(--p) 44%,transparent);
+    transition:background .3s,border-color .3s,transform .3s var(--ease);
+  }
+  .card__close:hover{background:color-mix(in srgb,var(--p) 14%,transparent);transform:translateY(-1px)}
+  .card__close:focus-visible{outline:2px solid var(--p);outline-offset:3px}
+
+  /* --- раскрытая карточка: фото слева, описание справа --- */
+  /* прячем через нулевую ширину И нулевую высоту: без height-клаузы текст
+     в сжатой карточке ломается по буквам и раздувает страницу на весь экран */
+  .cards.is-focused .card:not(.is-active){
+    flex:0 0 0;flex-grow:0;
+    width:0;min-width:0;max-width:0;
+    height:0;max-height:0;min-height:0;
+    padding:0;margin:0;border-width:0;overflow:hidden;
+    opacity:0;pointer-events:none;visibility:hidden;
+    transform:translateX(-40px) scale(.94);
+  }
+  /* свёрнутые карточки не должны ловить таб и клики */
+  .cards.is-focused .card:not(.is-active) .card__open,
+  .cards.is-focused .card:not(.is-active) .card__close{visibility:hidden}
+  .card.is-active{
+    flex:1 1 0;max-width:100%;
+    height:auto;max-height:none;min-height:0;visibility:visible;
+    flex-direction:row;align-items:flex-start;justify-content:flex-start;
+    gap:clamp(16px,2.4vw,32px);
+    padding:clamp(14px,1.8vw,22px);
+    border-color:color-mix(in srgb,var(--p) 50%,var(--line));
+    box-shadow:0 50px 110px -60px var(--p);
+    opacity:1;transform:none;
+  }
+  .card.is-active .card__photo{
+    flex:0 0 clamp(132px,22vw,240px);
+    width:clamp(132px,22vw,240px);flex-basis:clamp(132px,22vw,240px);
+    aspect-ratio:3/4;align-self:flex-start;
+  }
+  .card.is-active .card__body{gap:14px;flex:1 1 auto}
+  .card.is-active h3{font-size:clamp(1.5rem,2.6vw,2.1rem)}
+
+  /* у средней карточки зеркалим: текст слева, фото справа */
+  .card.is-active.flip{flex-direction:row-reverse}
+
+  .swatch{
+    position:absolute;top:26px;right:26px;z-index:5;
+    display:flex;gap:5px;pointer-events:none;
+  }
+  .swatch i{width:12px;height:12px;border-radius:4px;display:block;box-shadow:0 0 0 1px rgba(0,0,0,.5) inset}
+
+  /* ---------------- подвал ---------------- */
+  footer{
+    padding:42px 0 60px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    position:relative;z-index:2;
+  }
+  footer .wrap{
+    display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;
+  }
+  footer .wrap > :first-child{justify-self:start}
+  footer .wrap > :last-child{justify-self:end;text-align:right}
+  footer b{color:var(--ink)}
+
+  /* рисунок между подписями: чёрные линии на белом -> белые на тёмном */
+  .footer-art{
+    width:clamp(92px,12vw,150px);aspect-ratio:1/1;justify-self:center;
+  }
+  .footer-art img{
+    width:100%;height:100%;object-fit:contain;
+    filter:invert(1) brightness(1.06) contrast(1.05);
+    mix-blend-mode:screen;opacity:.8;
+    transition:opacity .4s var(--ease),transform .5s var(--ease);
+  }
+  .footer-art:hover img{opacity:1;transform:scale(1.06)}
+
+  /* ---------------- адаптив ---------------- */
+  @media (max-width:980px){
+    .cards{flex-wrap:wrap}
+    .card{flex:1 1 45%}
+    .card:nth-child(3){flex:1 1 100%}
+    .card:nth-child(3) .card__photo{aspect-ratio:16/10}
+    .cards.is-focused{flex-wrap:nowrap}
+    /* :not(.is-active) - иначе на телефоне схлопывалась сама открытая Ангелина */
+    .cards.is-focused .card:nth-child(3):not(.is-active){flex:0 0 0}
+    .card.is-active,.card.is-active.flip{flex-direction:row}
+    .card.is-active.flip{flex-direction:row-reverse}
+    .card.is-active .card__photo{flex:0 0 40%;width:auto;aspect-ratio:3/4}
+  }
+  /* на тач-устройствах подсказка «Подробнее» видна всегда (нет ховера) */
+  @media (hover:none){
+    .card__hint{opacity:1;transform:none}
+  }
+  @media (max-width:700px){
+    body{font-size:16px}
+    .wrap{width:calc(100% - 32px)}
+    .topbar{padding:calc(14px + env(safe-area-inset-top)) 16px 14px;font-size:10.5px}
+    .hero{padding:110px 18px 100px}
+    .hero__meta{font-size:10.5px;letter-spacing:.2em;gap:12px}
+    footer .wrap{grid-template-columns:1fr;justify-items:center;text-align:center}
+    footer .wrap > :first-child,footer .wrap > :last-child{justify-self:center;text-align:center}
+    .card{flex:1 1 100%}
+    .card:nth-child(3){flex:1 1 100%}
+    .card__photo{aspect-ratio:4/5}
+    .card:nth-child(3) .card__photo{aspect-ratio:4/5}
+    .group__cta{flex-direction:column;align-items:stretch}
+    .btn{justify-content:center}
+    .group__frame{aspect-ratio:4/3}
+    /* на телефоне раскрытая карточка - в столбик, фото сверху */
+    .card.is-active,.card.is-active.flip{flex-direction:column}
+    .card.is-active .card__photo{flex:0 0 auto;width:100%;aspect-ratio:4/3}
+    .facts li{font-size:14px}
+    .card__hint{opacity:1;transform:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{animation:none!important;transition-duration:.01ms!important}
+    .collage__tile{filter:blur(30px) brightness(.45)}
+    .card{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<noscript><style>.card{opacity:1;transform:none}.card__more{opacity:1;max-height:none}</style></noscript>
+
+<!-- слой с раскиданными надписями, наполняется скриптом -->
+<div class="wordlayer" id="wordlayer" aria-hidden="true"></div>
+
+<nav class="topbar" id="topbar">
+  <div><span class="dot"></span>Три героя</div>
+  <div>наш <b>2023</b></div>
+</nav>
+
+<!-- ================= ПЕРВЫЙ ЭКРАН ================= -->
+<header class="hero">
+  <div class="collage" id="collage" aria-hidden="true"></div>
+  <div class="hero__veil"></div>
+  <div class="grain"></div>
+
+  <div class="hero__inner">
+    <h1 class="hero__title">Три лучших друга, которые <em>не разошлись</em> после школы</h1>
+    <div class="hero__meta">
+      <span>История одной компашки</span><i>/</i><span>Архив</span><i>/</i><span>Знакомство</span>
+    </div>
+  </div>
+
+  <a class="scrollcue" href="#group">Листай<span></span></a>
+</header>
+
+<!-- ================= ВТОРОЙ ЭКРАН: ОБЩЕЕ ФОТО ================= -->
+<section class="group" id="group">
+  <div class="wrap">
+    <div class="group__head">
+      <div>
+        <div class="kicker">Общее фото</div>
+      </div>
+      <div class="kicker" style="letter-spacing:.18em">те самые</div>
+    </div>
+
+    <figure class="group__frame" id="groupFrame" style="margin:0">
+      <img src="img/archive/group.jpg" alt="Общая фотография трёх друзей" width="1280" height="960">
+    </figure>
+
+    <div class="group__cta">
+      <p>Если хотите узнать этих трёх героев - <b>нажмите сюда</b></p>
+      <button class="btn" id="knowBtn" type="button">
+        Узнать
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ЗНАКОМСТВО ================= -->
+<section class="team" id="team">
+  <div class="wrap">
+    <div class="team__head">
+      <div>
+        <div class="kicker">Знакомство</div>
+        <h2>Три героя, один двор</h2>
+      </div>
+      <p>У каждого свой характер, своя роль в компании и свой цвет. <b>Нажми на фото</b> - остальные отойдут в сторону, а рядом появится вся история.</p>
+    </div>
+
+    <div class="cards" id="cards">
+
+      <!-- АРТЁМ: чёрный + синий -->
+      <article class="card" tabindex="-1"
+        data-accent="#4d9fff" data-accent-soft="rgba(77,159,255,.22)"
+        style="--p:#4d9fff;--p-soft:rgba(77,159,255,.22)">
+        <div class="swatch" aria-hidden="true"><i style="background:#0b0d13"></i><i style="background:#4d9fff"></i></div>
+        <div class="card__photo" data-initial="А">
+          <img src="img/team/me.jpg" alt="Артём" width="960" height="1280">
+          <button class="card__open" type="button" aria-expanded="false" aria-controls="more-me">
+            <span class="card__hint" aria-hidden="true">Подробнее</span>
+            <span class="sr-only">Показать историю: Артём</span>
+          </button>
+        </div>
+        <div class="card__body">
+          <div class="role">Веселый психолог, инь друга Тёмы</div>
+          <h3>Артём</h3>
+          <p class="bio">Молчаливый и стеснительный с первого раза - а потом раскрывается и уже не закрывается.</p>
+          <ul class="chips">
+            <li>Внимательный</li><li>Программист</li><li>Веселый</li>
+          </ul>
+          <div class="card__more" id="more-me">
+            <div class="divider"></div>
+            <ul class="facts">
+              <li><b>Веселый психолог</b> компании.</li>
+              <li><b>При первом знакомстве</b> - молчаливый и стеснительный. Чем дальше общаешься, тем больше раскрывается и тем веселее становится.</li>
+              <li><b>Неконфликтный:</b> старается максимально решить спор словом, а не дракой.</li>
+              <li><b>Инь друга Тёмы.</b> Тёма янь, Артём инь - классика.</li>
+              <li>Любимый исполнитель - <b>FORTUNA 812</b>.</li>
+              <li>«<b>А помните я в первом классе...</b>» - продолжение этой фразы знают не многие.</li>
+              <li>Закончил учёбу в <b>2023</b> вместе с Тёмой и Ангелиной.</li>
+              <li>В 9 классе именно <b>через его общение с Ангелиной</b> она и Тёма наконец заговорили - до этого только ссорились.</li>
+            </ul>
+            <button class="card__close" type="button">Свернуть</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ТЁМА: синий электрик -->
+      <article class="card flip" tabindex="-1"
+        data-accent="#2f6bff" data-accent-soft="rgba(47,107,255,.24)"
+        style="--p:#2f6bff;--p-soft:rgba(47,107,255,.24)">
+        <div class="swatch" aria-hidden="true"><i style="background:#2f6bff"></i></div>
+        <div class="card__photo" data-initial="Т">
+          <img src="img/team/friend1.jpg" alt="Тёма" width="716" height="987">
+          <button class="card__open" type="button" aria-expanded="false" aria-controls="more-tema">
+            <span class="card__hint" aria-hidden="true">Подробнее</span>
+            <span class="sr-only">Показать историю: Тёма</span>
+          </button>
+        </div>
+        <div class="card__body">
+          <div class="role">Янь Артёма, автомеханик</div>
+          <h3>Тёма</h3>
+          <p class="bio">Рыжий пацан, такой же веселый и всегда поддержит. В игре его знают как nxqt.</p>
+          <ul class="chips">
+            <li>Смешной</li><li>Сильный</li><li>Автомеханик</li>
+          </ul>
+          <div class="card__more" id="more-tema">
+            <div class="divider"></div>
+            <ul class="facts">
+              <li><b>Янь Артёма.</b> Тот же Артём, только рыжий.</li>
+              <li><b>Смешной</b> и всегда поддержит.</li>
+              <li>В <b>футбол играет с детства</b> и достаточно опытен в нём. А ещё любит волейбол в Роблоксе.</li>
+              <li>Закончил учёбу в <b>2023</b> вместе с Артёмом, а в <b>2026</b> отучился на автомеханика.</li>
+              <li>В играх его знают как <b>nxqt</b>, но только легенды помнят его <b>Salipiq</b>.</li>
+              <li>Прошёл с Артёмом множество игр.</li>
+              <li>С Ангелиной <b>до 9 класса вообще не общался</b>, бывало и ссорились. 9 класс изменил их отношение друг к другу.</li>
+              <li><b>Ангелину любит больше всех.</b></li>
+            </ul>
+            <button class="card__close" type="button">Свернуть</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- АНГЕЛИНА: фиолетовый (Полотенчик) -->
+      <article class="card" tabindex="-1"
+        data-accent="#a970ff" data-accent-soft="rgba(169,112,255,.26)"
+        style="--p:#a970ff;--p-soft:rgba(169,112,255,.26)">
+        <div class="swatch" aria-hidden="true"><i style="background:#a970ff"></i><i style="background:#ff7ad9"></i></div>
+        <div class="card__photo" data-initial="А">
+          <img src="img/team/friend2.jpg" alt="Ангелина" width="658" height="960">
+          <button class="card__open" type="button" aria-expanded="false" aria-controls="more-angelina">
+            <span class="card__hint" aria-hidden="true">Подробнее</span>
+            <span class="sr-only">Показать историю: Ангелина</span>
+          </button>
+        </div>
+        <div class="card__body">
+          <div class="role">Круг самого инь-яня</div>
+          <h3>Ангелина</h3>
+          <p class="bio">Светлая девочка, легка на подъем. И на удивление спокойная за покерным столом.</p>
+          <ul class="chips">
+            <li>Красавица во плоти</li><li>Добрая</li><li>Дилер-Бухгалтер</li>
+          </ul>
+          <div class="card__more" id="more-angelina">
+            <div class="divider"></div>
+            <ul class="facts">
+              <li><b>Круг самого инь-яня:</b> светлая девочка, <b>легка на подъем</b>.</li>
+              <li>Любит играть в <b>Tower of Hell</b>.</li>
+              <li>Любимый напиток - <b>Топтыжка</b>.</li>
+              <li>Закончила учёбу в <b>2023</b> вместе с Артёмом.</li>
+              <li>Начинала учёбу в <b>Питере</b>, но отчислилась на 2 курсе. Сейчас 1 курс, на <b>бухгалтера</b>.</li>
+              <li>Живёт счастливую и весёлую жизнь <b>под одной крышей с Тёмой</b>.</li>
+              <li><b>Самая красивая в троице</b> и шарит за стиль.</li>
+              <li>Параллельно с учёбой проходит <b>курс дилера в покере</b> и уже успешна: недавно обыграла шестерых, не моргнув глазом.</li>
+              <li>Бывает рассеянна. Бесстрашна - но при виде маленького жучка храбрость сыпется.</li>
+            </ul>
+            <button class="card__close" type="button">Свернуть</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© <b>Три героя</b> · не разошлись</div>
+    <figure class="footer-art" style="margin:0">
+      <img src="img/archive/kazakhstan.jpg" alt="Рисунок" width="2000" height="2000" loading="lazy">
+    </figure>
+    <div>Сделано с ностальгией</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var EXTS = ["jpg","jpeg","png","webp"];
+
+  /* перебираем варианты пути, пока какой-нибудь не загрузится */
+  function probe(cands, ok, fail){
+    var i = 0;
+    (function next(){
+      if (i >= cands.length){ if (fail) fail(); return; }
+      var src = cands[i++];
+      var im = new Image();
+      im.onload = function(){ ok(src); };
+      im.onerror = next;
+      im.src = src;
+    })();
+  }
+  function withExts(base){
+    return EXTS.map(function(e){ return base + "." + e; });
+  }
+  /* в папке могут лежать и 01.jpg, и 1.jpg - пробуем оба */
+  function archiveCands(n){
+    var pad = (n < 10 ? "0" : "") + n;
+    // сначала без нуля (как лежат сейчас), потом с нулём
+    return withExts("img/archive/" + n).concat(withExts("img/archive/" + pad));
+  }
+
+  /* ---------- 1. коллаж из старых фото ---------- */
+  var ARCHIVE_N = 15;
+  var collage = document.getElementById("collage");
+
+  var slots = [
+    [-4,-6, 42, 34, -9],[ 46,-10, 44, 36,  6],[ 12, 48, 46, 38, -4],
+    [ 62, 44, 40, 34,  8],[-12, 30, 34, 30,  4],[ 78,  6, 36, 32, -7],
+    [ 26,-18, 38, 32,  5],[ 58, 66, 42, 34, -5],[ -6, 66, 36, 30,  7],
+    [ 34, 22, 30, 26, -3],[ 88, 28, 30, 28,  6],[-10,  2, 30, 28,  3],
+    [ 40, 78, 34, 30, -6],[ 70,-16, 32, 28, 4],[ 6, 74, 26, 24, -4]
+  ];
+
+  function makeTile(src, i){
+    var s = slots[i % slots.length];
+    var tile = document.createElement("div");
+    tile.className = "collage__tile";
+    tile.style.left = s[0] + "%";
+    tile.style.top = s[1] + "%";
+    tile.style.width = s[2] + "vmax";
+    tile.style.height = s[3] + "vmax";
+    tile.style.animationDelay = (-i * 3.3) + "s";
+    tile.style.backgroundImage = "url('" + src + "')";
+    var rot = "rotate(" + s[4] + "deg)";
+    tile.style.setProperty("--rot", rot);
+    tile.style.transform = rot;
+    return tile;
+  }
+
+  for (var i = 1; i <= ARCHIVE_N; i++){
+    (function(i){
+      probe(archiveCands(i), function(src){
+        collage.appendChild(makeTile(src, i - 1));
+      });
+    })(i);
+  }
+
+  /* ---------- 2. фото или заглушка ---------- */
+  function resolvePhoto(img, base, onMissing){
+    if (!img) return;
+    function swap(){
+      probe(withExts(base), function(src){
+        if (img.getAttribute("src") !== src) img.src = src;
+      }, function(){
+        img.remove();
+        onMissing();
+      });
+    }
+    if (img.complete && img.naturalWidth === 0) { swap(); return; }
+    img.addEventListener("error", swap, {once:true});
+  }
+
+  var groupFrame = document.getElementById("groupFrame");
+  resolvePhoto(groupFrame && groupFrame.querySelector("img"), "img/archive/group", function(){
+    if (!groupFrame) return;
+    groupFrame.classList.add("placeholder");
+    var note = document.createElement("span");
+    note.textContent = "Здесь будет общее фото троих · img/archive/group.jpg";
+    groupFrame.appendChild(note);
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".card__photo"), function(box){
+    var img = box.querySelector("img");
+    if (!img) return;
+    var raw = img.getAttribute("src") || "";
+    var base = raw.replace(/\.[^.]+$/, "");
+    if (!base) return; // нечего проверять - остаётся как есть
+    resolvePhoto(img, base, function(){
+      box.classList.add("placeholder");
+    });
+  });
+
+  /* ---------- 3. кнопка "Узнать" ---------- */
+  var cardsWrap = document.getElementById("cards");
+  var btn = document.getElementById("knowBtn");
+  var team = document.getElementById("team");
+
+  function openTeam(){
+    cardsWrap.classList.add("is-open");
+    team.scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"start"});
+    btn.classList.add("is-done");
+    btn.innerHTML = "Ниже";
+  }
+  if (btn) btn.addEventListener("click", openTeam);
+  if (location.hash === "#team") cardsWrap.classList.add("is-open");
+
+  /* ---------- 4. цвет героя красит страницу ---------- */
+  var root = document.documentElement;
+  var BASE_ACCENT = "#4d9fff";
+  var BASE_SOFT = "rgba(77,159,255,.22)";
+
+  function applyAccent(el){
+    root.style.setProperty("--accent", el.dataset.accent);
+    root.style.setProperty("--accent-soft", el.dataset.accentSoft);
+  }
+  function resetAccent(){
+    root.style.setProperty("--accent", BASE_ACCENT);
+    root.style.setProperty("--accent-soft", BASE_SOFT);
+  }
+
+  var allCards = Array.prototype.slice.call(document.querySelectorAll(".card"));
+  var isFocused = function(){ return cardsWrap.classList.contains("is-focused"); };
+
+  /* ---------- 5. клик по фото: раскрыть историю, остальные уходят ---------- */
+  var closingTimer = null;
+
+  function collapse(){
+    cardsWrap.classList.add("is-collapsing");
+    cardsWrap.classList.remove("is-focused");
+    allCards.forEach(function(c){
+      c.classList.remove("is-active");
+      var b = c.querySelector(".card__open");
+      if (b) b.setAttribute("aria-expanded","false");
+    });
+    resetAccent();
+    clearTimeout(closingTimer);
+    closingTimer = setTimeout(function(){
+      cardsWrap.classList.remove("is-collapsing");
+    }, 750);
+  }
+
+  function expand(card){
+    clearTimeout(closingTimer);
+    cardsWrap.classList.remove("is-collapsing");
+    cardsWrap.classList.add("is-focused");
+    allCards.forEach(function(c){
+      var on = c === card;
+      c.classList.toggle("is-active", on);
+      var b = c.querySelector(".card__open");
+      if (b) b.setAttribute("aria-expanded", on ? "true" : "false");
+    });
+    applyAccent(card);
+    cardsWrap.classList.add("is-open");
+  }
+
+  allCards.forEach(function(card){
+    var open = card.querySelector(".card__open");
+    if (open) open.addEventListener("click", function(){
+      if (card.classList.contains("is-active")) collapse();
+      else expand(card);
+    });
+    var close = card.querySelector(".card__close");
+    if (close) close.addEventListener("click", function(){ collapse(); open && open.focus({preventScroll:true}); });
+
+    card.addEventListener("mouseenter", function(){ if (!isFocused()) applyAccent(card); });
+    card.addEventListener("mouseleave", function(){ if (!isFocused()) resetAccent(); });
+    card.addEventListener("focusin", function(){ if (!isFocused()) applyAccent(card); });
+    card.addEventListener("focusout", function(){ if (!isFocused()) resetAccent(); });
+  });
+
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && isFocused()) collapse();
+  });
+
+  /* ---------- 6. появление карточек ---------- */
+  if (typeof IntersectionObserver === "function" && !reduce){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { cardsWrap.classList.add("is-open"); io.disconnect(); }
+      });
+    }, {threshold:.12});
+    io.observe(team);
+  } else {
+    cardsWrap.classList.add("is-open");
+  }
+
+  /* ---------- 7. рамка верхней панели ---------- */
+  var topbar = document.getElementById("topbar");
+  function onScroll(){
+    topbar.classList.toggle("scrolled", window.scrollY > 24);
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  /* ---------- 8. надписи, раскиданные по всему полотну ---------- */
+  (function scatter(){
+    var layer = document.getElementById("wordlayer");
+    if (!layer) return;
+    var WORD = "Хуй";
+    var seed = 20230101;
+    function rnd(){ seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+
+    function build(){
+      layer.innerHTML = "";
+      var h = Math.max(
+        document.body.scrollHeight,
+        document.documentElement.scrollHeight
+      );
+      var count = Math.min(90, Math.max(40, Math.round(h / 90)));
+      for (var i = 0; i < count; i++){
+        var el = document.createElement("span");
+        el.className = "wordlayer__item";
+        el.textContent = WORD;
+        var size = 11 + rnd() * 23;            // 11-34px, без гигантских
+        el.style.fontSize = size.toFixed(1) + "px";
+        el.style.left = (rnd() * 96).toFixed(2) + "%";
+        el.style.top = (rnd() * 100).toFixed(2) + "%";
+        el.style.transform = "rotate(" + ((rnd() * 50) - 25).toFixed(1) + "deg)";
+        el.style.opacity = (0.055 + rnd() * 0.13).toFixed(3);
+        layer.appendChild(el);
+      }
+    }
+
+    build();
+    window.addEventListener("load", build);
+    var t;
+    window.addEventListener("resize", function(){
+      clearTimeout(t);
+      t = setTimeout(build, 260);
+    });
+  })();
+})();
+</script>
+</body>
+</html>
